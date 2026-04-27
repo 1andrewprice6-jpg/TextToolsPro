@@ -50,7 +50,8 @@ class TextProcessorActivity : AppCompatActivity() {
             "AI with Web Search",
             "Formatting & Style",
             "Case & Size",
-            "Fancy Fonts"
+            "Fancy Fonts",
+            "Sort & Organize"
         )
         
         AlertDialog.Builder(this)
@@ -63,6 +64,7 @@ class TextProcessorActivity : AppCompatActivity() {
                     2 -> showFormattingMenu(text, readonly)
                     3 -> showCaseSizeMenu(text, readonly)
                     4 -> showFancyFontsMenu(text, readonly)
+                    5 -> showSortOrganizeMenu(text, readonly)
                 }
             }
             .setNegativeButton("Cancel") { _, _ ->
@@ -241,6 +243,41 @@ class TextProcessorActivity : AppCompatActivity() {
                     4 -> TextTask.FONT_CIRCLED
                     5 -> TextTask.FONT_INVERTED
                     else -> TextTask.FONT_BOLD_SANS
+                }
+                processText(text, task, readonly)
+                dialog.dismiss()
+            }
+            .setNegativeButton("Back") { _, _ ->
+                showTaskSelectionDialog(text, readonly)
+            }
+            .show()
+    }
+    
+    private fun showSortOrganizeMenu(text: String, readonly: Boolean) {
+        val tasks = arrayOf(
+            "Sort Lines A → Z",
+            "Sort Lines Z → A",
+            "Sort by Length (Short First)",
+            "Sort by Length (Long First)",
+            "Reverse Lines",
+            "Remove Duplicate Lines",
+            "Remove Empty/Blank Lines",
+            "Shuffle Lines"
+        )
+        
+        AlertDialog.Builder(this)
+            .setTitle("Sort & Organize")
+            .setItems(tasks) { dialog, which ->
+                val task = when (which) {
+                    0 -> TextTask.SORT_AZ
+                    1 -> TextTask.SORT_ZA
+                    2 -> TextTask.SORT_LENGTH_ASC
+                    3 -> TextTask.SORT_LENGTH_DESC
+                    4 -> TextTask.SORT_REVERSE
+                    5 -> TextTask.SORT_REMOVE_DUPLICATES
+                    6 -> TextTask.SORT_REMOVE_EMPTY
+                    7 -> TextTask.SORT_SHUFFLE
+                    else -> TextTask.SORT_AZ
                 }
                 processText(text, task, readonly)
                 dialog.dismiss()

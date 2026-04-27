@@ -100,7 +100,9 @@ class LocalAIEngine(private val context: Context) {
             TextTask.SIZE_TINY, TextTask.SIZE_SMALL, TextTask.SIZE_LARGE, TextTask.SIZE_HUGE,
             TextTask.FONT_BOLD_SANS, TextTask.FONT_ITALIC, TextTask.FONT_SCRIPT,
             TextTask.FONT_MONOSPACE, TextTask.FONT_CIRCLED, TextTask.FONT_INVERTED,
-            TextTask.EMOJI_SPARKLE, TextTask.EMOJI_FIRE, TextTask.EMOJI_STAR, TextTask.EMOJI_CELEBRATE -> true
+            TextTask.EMOJI_SPARKLE, TextTask.EMOJI_FIRE, TextTask.EMOJI_STAR, TextTask.EMOJI_CELEBRATE,
+            TextTask.SORT_AZ, TextTask.SORT_ZA, TextTask.SORT_LENGTH_ASC, TextTask.SORT_LENGTH_DESC,
+            TextTask.SORT_REVERSE, TextTask.SORT_REMOVE_DUPLICATES, TextTask.SORT_REMOVE_EMPTY, TextTask.SORT_SHUFFLE -> true
             else -> false
         }
     }
@@ -147,7 +149,17 @@ class LocalAIEngine(private val context: Context) {
             TextTask.EMOJI_FIRE -> formatter.applyEmoji(text, TextFormatterService.EmojiStyle.FIRE)
             TextTask.EMOJI_STAR -> formatter.applyEmoji(text, TextFormatterService.EmojiStyle.STAR)
             TextTask.EMOJI_CELEBRATE -> formatter.applyEmoji(text, TextFormatterService.EmojiStyle.CELEBRATE)
-            
+
+            // Sort & Organize
+            TextTask.SORT_AZ -> formatter.sortLines(text, TextFormatterService.SortType.ALPHABETICAL_ASC)
+            TextTask.SORT_ZA -> formatter.sortLines(text, TextFormatterService.SortType.ALPHABETICAL_DESC)
+            TextTask.SORT_LENGTH_ASC -> formatter.sortLines(text, TextFormatterService.SortType.LENGTH_ASC)
+            TextTask.SORT_LENGTH_DESC -> formatter.sortLines(text, TextFormatterService.SortType.LENGTH_DESC)
+            TextTask.SORT_REVERSE -> formatter.sortLines(text, TextFormatterService.SortType.REVERSE)
+            TextTask.SORT_REMOVE_DUPLICATES -> formatter.sortLines(text, TextFormatterService.SortType.REMOVE_DUPLICATES)
+            TextTask.SORT_REMOVE_EMPTY -> formatter.sortLines(text, TextFormatterService.SortType.REMOVE_EMPTY)
+            TextTask.SORT_SHUFFLE -> formatter.sortLines(text, TextFormatterService.SortType.SHUFFLE)
+
             else -> text
         }
     }
@@ -349,5 +361,15 @@ enum class TextTask {
     EMOJI_SPARKLE,
     EMOJI_FIRE,
     EMOJI_STAR,
-    EMOJI_CELEBRATE
+    EMOJI_CELEBRATE,
+
+    // Sort & Organize
+    SORT_AZ,
+    SORT_ZA,
+    SORT_LENGTH_ASC,
+    SORT_LENGTH_DESC,
+    SORT_REVERSE,
+    SORT_REMOVE_DUPLICATES,
+    SORT_REMOVE_EMPTY,
+    SORT_SHUFFLE
 }

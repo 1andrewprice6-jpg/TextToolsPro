@@ -256,4 +256,29 @@ class TextFormatterService {
         SQUARED,
         INVERTED
     }
+
+    fun sortLines(text: String, sortType: SortType): String {
+        val lines = text.split("\n")
+        return when (sortType) {
+            SortType.ALPHABETICAL_ASC -> lines.sortedBy { it.lowercase() }.joinToString("\n")
+            SortType.ALPHABETICAL_DESC -> lines.sortedByDescending { it.lowercase() }.joinToString("\n")
+            SortType.LENGTH_ASC -> lines.sortedBy { it.length }.joinToString("\n")
+            SortType.LENGTH_DESC -> lines.sortedByDescending { it.length }.joinToString("\n")
+            SortType.REVERSE -> lines.reversed().joinToString("\n")
+            SortType.REMOVE_DUPLICATES -> lines.distinct().joinToString("\n")
+            SortType.REMOVE_EMPTY -> lines.filter { it.isNotBlank() }.joinToString("\n")
+            SortType.SHUFFLE -> lines.shuffled().joinToString("\n")
+        }
+    }
+
+    enum class SortType {
+        ALPHABETICAL_ASC,
+        ALPHABETICAL_DESC,
+        LENGTH_ASC,
+        LENGTH_DESC,
+        REVERSE,
+        REMOVE_DUPLICATES,
+        REMOVE_EMPTY,
+        SHUFFLE
+    }
 }

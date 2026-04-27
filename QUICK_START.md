@@ -152,6 +152,14 @@ Model initialized, service stops
 - Fancy fonts ✅
 - Emoji decoration ✅
 
+### Sort & Organize
+- Sort Lines A→Z / Z→A ✅
+- Sort by Length (Short/Long First) ✅
+- Reverse Lines ✅
+- Remove Duplicate Lines ✅
+- Remove Empty Lines ✅
+- Shuffle Lines ✅
+
 ---
 
 ## Tested On

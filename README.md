@@ -83,6 +83,14 @@ All features are fully implemented and working:
 #### ✨ Fancy Fonts
 - 𝗕𝗼𝗹𝗱 𝗦𝗮𝗻𝘀, 𝘐𝘵𝘢𝘭𝘪𝘤, 𝓢𝓬𝓻𝓲𝓹𝓽, 𝙼𝚘𝚗𝚘𝚜𝚙𝚊𝚌𝚎, Ⓒⓘⓡⓒⓛⓔⓓ, uǝpᴉsuI
 
+#### 🔀 Sort & Organize
+- Sort Lines A→Z, Z→A
+- Sort by Length (Shortest/Longest First)
+- Reverse Lines
+- Remove Duplicate Lines
+- Remove Empty Lines
+- Shuffle Lines
+
 ## 📋 Requirements
 
 - Android 8.0 (API 26) or higher
